@@ -12,8 +12,17 @@ import {
     ROITable,
     TopicalFunnel,
     ContentNetworkGraph,
-    SystemMockup
+    SystemMockup,
+    BeforeVsNow,
+    BuyerJourneyFlow,
+    ThreeKeyChanges,
+    SEOParadox
 } from './components/Visuals';
+import { OptimizingForAISearch } from './components/OptimizingForAISearch';
+import { MeasuringSuccess } from './components/MeasuringSuccess';
+import { OldVsNewSeo } from './components/OldVsNewSeo';
+import { CaseStudy } from './components/CaseStudy';
+import { AIOpportunity } from './components/AIOpportunity';
 
 // --- Slides Configuration ---
 const slides = [
@@ -67,6 +76,7 @@ const slides = [
                         </div>
                         60% of searches now end without a click. The goal should not be ranking but being <span className="font-bold text-gray-900">omnipresent</span>.
                     </div>
+                    <BeforeVsNow />
                 </div>
                 <div className="w-full md:w-1/2 z-10">
                     <SearchSimulation />
@@ -75,18 +85,17 @@ const slides = [
         )
     },
 
-    // SLIDE 2: Buyer Behavior Split
+    // SLIDE 2: The New Search Landscape
     {
         act: "The Shift",
-        title: "Demand Has Split",
+        title: "The New Search Landscape & Buyer Journey",
         content: (
-            <div className="h-full flex flex-col items-center justify-center z-10">
-                <p className="text-xl text-gray-500 mb-12 max-w-4xl font-light leading-relaxed text-center">
-                    Commercial intent didn't vanish. It moved to two distinct surfaces: <span className="font-medium text-gray-900">Sensemaking</span> and <span className="font-medium text-gray-900">Action</span>.
-                </p>
+            <div className="h-full flex flex-col z-10 py-8">
+                {/* Buyer Journey Flow */}
+                <BuyerJourneyFlow />
 
-                {/* Two Glass Cards for Modes - Centered */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto w-full">
+                {/* Two Glass Cards for Modes - Trimmed */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto w-full mt-8">
                     {/* Sensemaking Mode Card */}
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
@@ -101,12 +110,9 @@ const slides = [
                             <h3 className="text-xl font-serif text-amber-900 font-bold">Sensemaking mode</h3>
                         </div>
                         <div className="text-xs uppercase tracking-widest text-amber-600 mb-3 font-semibold">Learn / Decide</div>
-                        <div className="space-y-3 text-gray-700 text-sm leading-relaxed">
+                        <div className="text-gray-700 text-sm leading-relaxed">
                             <p>
-                                When buyers are clarifying what to buy and why, they're increasingly turning to <span className="font-semibold text-gray-900">LLM answers</span> (ChatGPT, Perplexity, Google's AI Overviews).
-                            </p>
-                            <p>
-                                These systems lean heavily on <span className="font-semibold text-gray-900">UGC sources</span> like Reddit/YouTube/Quora & high authority websites so the "research" clicks (and influence) often happen there before they head back to a brand.
+                                Buyers use <span className="font-semibold text-gray-900">AI tools</span> (ChatGPT, Perplexity, Google AI) and <span className="font-semibold text-gray-900">UGC sources</span> (Reddit, YouTube, Quora) to research and clarify what to buy.
                             </p>
                         </div>
                     </motion.div>
@@ -125,12 +131,9 @@ const slides = [
                             <h3 className="text-xl font-serif text-emerald-900 font-bold">Task mode</h3>
                         </div>
                         <div className="text-xs uppercase tracking-widest text-emerald-600 mb-3 font-semibold">Buy / Act Now</div>
-                        <div className="space-y-3 text-gray-700 text-sm leading-relaxed">
+                        <div className="text-gray-700 text-sm leading-relaxed">
                             <p>
-                                Shoppers with high commercial intent still start on <span className="font-semibold text-gray-900">Google and retail marketplaces</span> because they want prices, inventory, delivery dates, returns, and reviews.
-                            </p>
-                            <p>
-                                That's why <span className="font-semibold text-gray-900">retail media "search" keeps growing</span> (Google, Meta ads are scaling). Budgets follow that intent because it converts.
+                                High-intent shoppers still use <span className="font-semibold text-gray-900">Google and marketplaces</span> for prices, inventory, and reviews. Retail media budgets follow this intent.
                             </p>
                         </div>
                     </motion.div>
@@ -139,47 +142,68 @@ const slides = [
         )
     },
 
-    // SLIDE 3: Attribution
+    // SLIDE 3: Three Key Changes
+    {
+        act: "The Shift",
+        title: "Three Key Changes Happening Now",
+        content: (
+            <div className="h-full flex items-center justify-center z-10 px-8">
+                <ThreeKeyChanges />
+            </div>
+        )
+    },
+
+    // SLIDE 4: The SEO Paradox
     {
         act: "The Problem",
-        title: "Attribution is Broken",
+        title: "The SEO Paradox",
         content: (
             <div className="h-full flex flex-col z-10">
                 <div className="mb-8 max-w-4xl">
                     <p className="text-xl text-gray-600 leading-relaxed">
-                        Google search volume grew by <span className="text-indigo-600 font-bold text-2xl">21%</span> in July 2025 despite AI disruption. The traffic is there, but the tracking is blind.
+                        Surface metrics are declining, yet SEO's influence has never been stronger.
                     </p>
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 flex items-center justify-center">
                     <FragmentedJourney />
                 </div>
             </div>
         )
     },
 
-    // SLIDE 4: ROI Data (Why SEO is Alive)
+    // SLIDE 4: Optimizing for AI Search (NEW)
     {
-        act: "The Data",
-        title: "Why SEO Remains One of the Best Acquisition Channels",
+        act: "The Strategy",
+        title: "Optimizing for AI Search: What Stays the Same",
         content: (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-full z-10">
-                <div className="flex flex-col justify-center">
-                    <p className="text-gray-500 mb-6 text-lg leading-relaxed">
-                        Ads get more expensive every quarter. Outreach gets ignored. But organic intent? It converts at <span className="font-bold text-indigo-600">14.6%</span>.
-                    </p>
-                    <div className="h-[400px]">
-                        <LeadCloseRates />
-                    </div>
-                </div>
-                <div className="flex flex-col justify-center">
-                    <p className="text-gray-500 mb-6 text-lg leading-relaxed">
-                        The math is simple: <span className="font-semibold text-gray-900">Build assets that compound</span> vs. <span className="text-gray-400">Rent attention that disappears</span>.
-                    </p>
-                    <div className="h-[400px]">
-                        <ROITable />
-                    </div>
-                </div>
-            </div>
+            <OptimizingForAISearch />
+        )
+    },
+
+    // SLIDE 5: Measuring Success (NEW)
+    {
+        act: "The Strategy",
+        title: "How to Measure Success in the AI Era",
+        content: (
+            <MeasuringSuccess />
+        )
+    },
+
+    // SLIDE 6: Old vs New SEO (NEW)
+    {
+        act: "The Strategy",
+        title: "The New Playbook",
+        content: (
+            <OldVsNewSeo />
+        )
+    },
+
+    // SLIDE: The Massive AI SEO Opportunity
+    {
+        act: "The Strategy",
+        title: "The Massive AI SEO Opportunity (95% Are Using It Wrong)",
+        content: (
+            <AIOpportunity />
         )
     },
 
@@ -242,120 +266,13 @@ const slides = [
         )
     },
 
-    // SLIDE 6: AI Search vs. Traditional Search (NEW)
+
+    // SLIDE: Case Study
     {
-        act: "The Strategy",
-        title: "Two Search Experiences. Two Buyer Mindsets.",
+        act: "The Results",
+        title: "Case Study: Legal SaaS - Dec 2024 to Sept 2025",
         content: (
-            <div className="flex flex-col h-full z-10 justify-center">
-                <p className="text-xl text-gray-500 mb-8 max-w-4xl leading-relaxed">
-                    Understanding the difference is how you capture both.
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                    {/* Traditional Search */}
-                    <div className="glass-card p-8 rounded-2xl border border-gray-200 bg-white/40 backdrop-blur-md shadow-lg">
-                        <div className="text-2xl font-serif mb-6 text-gray-900">Traditional Search</div>
-                        <ul className="space-y-4 text-gray-600">
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Users type keywords</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Get a list of ranked links</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Browse multiple pages to piece together an answer</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Each query starts fresh—no memory</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                                <span className="text-gray-400">Lower intent, higher bounce</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* AI Search */}
-                    <div className="glass-card p-8 rounded-2xl border border-indigo-200 bg-indigo-50/40 backdrop-blur-md shadow-lg">
-                        <div className="text-2xl font-serif mb-6 text-indigo-900">AI Search</div>
-                        <ul className="space-y-4 text-gray-700">
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-indigo-600 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Users ask full questions</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-indigo-600 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Get synthesized, contextual answers instantly</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-indigo-600 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Conversational—remembers prior questions</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-indigo-600 rounded-full mt-2 flex-shrink-0"></span>
-                                <span>Multiple perspectives woven together</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <span className="w-2 h-2 bg-indigo-600 rounded-full mt-2 flex-shrink-0"></span>
-                                <span className="font-semibold text-indigo-900">Higher intent, pre-qualified, trust already forming</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="glass-card p-6 rounded-xl border border-amber-200 bg-amber-50/50 max-w-4xl">
-                    <div className="flex items-start gap-3">
-                        <span className="text-xl">💡</span>
-                        <div className="text-gray-700">
-                            The user arriving from AI search has already done their homework. They're not browsing—they're deciding.
-                        </div>
-                    </div>
-                </div>
-
-                <div className="mt-6 border-t border-gray-200 pt-6">
-                    <p className="text-gray-500 text-lg">
-                        So how do you show up in both? That's where the strategy shifts.
-                    </p>
-                </div>
-            </div>
-        )
-    },
-
-    // SLIDE 7: The Funnel Strategy
-    {
-        act: "The Strategy",
-        title: "The Semantic Funnel",
-        content: (
-            <div className="flex flex-col md:flex-row gap-12 h-full z-10">
-                <div className="w-full md:w-1/3 flex flex-col justify-center space-y-6">
-                    <h3 className="text-3xl font-serif leading-tight">From Brand Bible to <br /><span className="italic text-indigo-600">Money Pages</span></h3>
-                    <p className="text-gray-600 leading-relaxed text-sm">
-                        Stop writing random blog posts. Build a connected knowledge graph that forces crawl depth.
-                    </p>
-                    <ul className="space-y-4 text-sm text-gray-500 mt-4">
-                        <li className="flex items-start">
-                            <span className="font-bold text-gray-900 mr-2">01.</span>
-                            Brand Bible provides context.
-                        </li>
-                        <li className="flex items-start">
-                            <span className="font-bold text-gray-900 mr-2">02.</span>
-                            Pillars establish authority.
-                        </li>
-                        <li className="flex items-start">
-                            <span className="font-bold text-gray-900 mr-2">03.</span>
-                            Clusters capture long-tail intent.
-                        </li>
-                    </ul>
-                </div>
-                <div className="w-full md:w-2/3">
-                    <TopicalFunnel />
-                </div>
-            </div>
+            <CaseStudy />
         )
     },
 

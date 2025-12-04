@@ -20,7 +20,8 @@ import {
     CheckCircle,
     XCircle,
     Clock,
-    Zap
+    Zap,
+    AlertCircle
 } from 'lucide-react';
 import { GoogleLogo, AmazonLogo, RedditLogo, PerplexityLogo, ChatGPTLogo } from './PlatformLogos';
 
@@ -257,7 +258,155 @@ export const MessyMiddleDiagram: React.FC = () => {
 };
 
 
+// --- SEO Paradox (Declining Metrics vs Reality) ---
+export const SEOParadox: React.FC = () => {
+    return (
+        <div className="w-full space-y-6 px-4">
+            {/* The Paradox Header */}
+            <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">The SEO Paradox</h3>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto font-medium">
+                    Surface metrics are declining, yet SEO's influence has never been stronger
+                </p>
+            </div>
+
+            {/* Two Column Layout */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Left: What You See (Declining Metrics) */}
+                <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="glass-card rounded-2xl p-8 border-red-200 bg-red-50/20 relative overflow-hidden"
+                >
+                    <div className="absolute top-0 left-0 w-full h-1 bg-red-400"></div>
+                    <div className="flex items-center gap-4 mb-6">
+                        <div className="p-3 bg-red-100 rounded-xl">
+                            <TrendingUp className="w-6 h-6 text-red-600 transform rotate-180" />
+                        </div>
+                        <h4 className="text-xl font-bold text-gray-900">What You See</h4>
+                    </div>
+
+                    <div className="space-y-4">
+                        {/* Traffic Declining */}
+                        <div className="bg-white/60 rounded-xl p-4 border border-red-100 backdrop-blur-sm">
+                            <div className="flex items-center justify-between mb-2">
+                                <span className="text-sm font-bold text-gray-700">Organic Traffic</span>
+                                <div className="flex items-center gap-1 text-red-600">
+                                    <ArrowUpRight className="w-4 h-4 transform rotate-180" />
+                                    <span className="text-xs font-bold uppercase">Declining</span>
+                                </div>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                <motion.div
+                                    initial={{ width: "100%" }}
+                                    whileInView={{ width: "45%" }}
+                                    transition={{ duration: 1, delay: 0.3 }}
+                                    className="bg-red-500 h-2 rounded-full"
+                                />
+                            </div>
+                        </div>
+
+                        {/* CTR Declining */}
+                        <div className="bg-white/60 rounded-xl p-4 border border-red-100 backdrop-blur-sm">
+                            <div className="flex items-center justify-between mb-2">
+                                <span className="text-sm font-bold text-gray-700">Click-Through Rate</span>
+                                <div className="flex items-center gap-1 text-red-600">
+                                    <ArrowUpRight className="w-4 h-4 transform rotate-180" />
+                                    <span className="text-xs font-bold uppercase">Declining</span>
+                                </div>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                <motion.div
+                                    initial={{ width: "100%" }}
+                                    whileInView={{ width: "35%" }}
+                                    transition={{ duration: 1, delay: 0.5 }}
+                                    className="bg-red-500 h-2 rounded-full"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Zero-Click Searches */}
+                        <div className="bg-white/60 rounded-xl p-4 border border-red-100 backdrop-blur-sm">
+                            <div className="flex items-center justify-between mb-2">
+                                <span className="text-sm font-bold text-gray-700">Zero-Click Searches</span>
+                                <div className="flex items-center gap-1 text-red-600">
+                                    <ArrowUpRight className="w-4 h-4" />
+                                    <span className="text-xs font-bold uppercase">Rising</span>
+                                </div>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                <motion.div
+                                    initial={{ width: "40%" }}
+                                    whileInView={{ width: "60%" }}
+                                    transition={{ duration: 1, delay: 0.7 }}
+                                    className="bg-red-500 h-2 rounded-full"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+
+                {/* Right: The Reality (Influence) */}
+                <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="glass-heavy rounded-2xl p-8 border-emerald-400 bg-emerald-50/20 relative overflow-hidden shadow-xl"
+                >
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-emerald-600"></div>
+                    <div className="flex items-center gap-4 mb-6">
+                        <div className="p-3 bg-emerald-100 rounded-xl">
+                            <Target className="w-6 h-6 text-emerald-600" />
+                        </div>
+                        <h4 className="text-xl font-bold text-gray-900">The Reality</h4>
+                    </div>
+
+                    <div className="space-y-4">
+                        <div className="bg-white/80 rounded-xl p-5 border border-emerald-100 shadow-sm backdrop-blur-sm">
+                            <div className="flex items-start gap-3">
+                                <div className="mt-1 bg-emerald-100 p-1 rounded-full">
+                                    <CheckCircle className="w-4 h-4 text-emerald-600" />
+                                </div>
+                                <div>
+                                    <h5 className="font-bold text-gray-900 text-sm">Brand Visibility</h5>
+                                    <p className="text-xs text-gray-600 mt-1">AI models are training on your content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-white/80 rounded-xl p-5 border border-emerald-100 shadow-sm backdrop-blur-sm">
+                            <div className="flex items-start gap-3">
+                                <div className="mt-1 bg-emerald-100 p-1 rounded-full">
+                                    <CheckCircle className="w-4 h-4 text-emerald-600" />
+                                </div>
+                                <div>
+                                    <h5 className="font-bold text-gray-900 text-sm">Higher Intent</h5>
+                                    <p className="text-xs text-gray-600 mt-1">Users who click are ready to buy</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-white/80 rounded-xl p-5 border border-emerald-100 shadow-sm backdrop-blur-sm">
+                            <div className="flex items-start gap-3">
+                                <div className="mt-1 bg-emerald-100 p-1 rounded-full">
+                                    <CheckCircle className="w-4 h-4 text-emerald-600" />
+                                </div>
+                                <div>
+                                    <h5 className="font-bold text-gray-900 text-sm">Omnichannel Impact</h5>
+                                    <p className="text-xs text-gray-600 mt-1">Influencing decisions across all platforms</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+            </div>
+        </div>
+    );
+};
+
 // --- Fragmented User Journey (Updated Flow) ---
+
 export const FragmentedJourney: React.FC = () => {
     return (
         <div className="relative w-full h-full flex flex-col items-center justify-center p-4">
@@ -792,3 +941,394 @@ export const SystemMockup: React.FC = () => {
         </div>
     )
 }
+// --- Three Key Changes ---
+// --- Three Key Changes ---
+export const ThreeKeyChanges: React.FC = () => {
+    return (
+        <div className="w-full h-full flex flex-col justify-center space-y-8 px-4">
+            {/* Three Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {/* Card 1: Fragmented Search */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
+                    className="glass-card rounded-2xl p-8 border-red-200 bg-red-50/20 relative"
+                >
+                    <div className="absolute top-0 left-0 w-full h-1 bg-red-400 rounded-t-2xl"></div>
+                    <div className="absolute -top-4 -left-4 w-12 h-12 bg-red-500 text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg border-4 border-white">
+                        1
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 text-center">Fragmented Search</h3>
+
+                    <div className="grid grid-cols-2 gap-3 mb-6">
+                        <div className="bg-white/80 border border-red-100 text-gray-800 rounded-lg px-4 py-3 text-sm font-bold text-center shadow-sm">
+                            ChatGPT
+                        </div>
+                        <div className="bg-white/80 border border-emerald-100 text-gray-800 rounded-lg px-4 py-3 text-sm font-bold text-center shadow-sm">
+                            Google
+                        </div>
+                        <div className="bg-gray-900 text-white rounded-lg px-4 py-3 text-sm font-bold text-center shadow-sm">
+                            Reddit
+                        </div>
+                        <div className="bg-white/80 border border-amber-100 text-gray-800 rounded-lg px-4 py-3 text-sm font-bold text-center shadow-sm">
+                            Perplexity
+                        </div>
+                    </div>
+
+                    <p className="text-sm text-gray-600 text-center font-medium">
+                        People use multiple sources to find information
+                    </p>
+                </motion.div>
+
+                {/* Card 2: More Informed Users */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="glass-card rounded-2xl p-8 border-emerald-200 bg-emerald-50/20 relative"
+                >
+                    <div className="absolute top-0 left-0 w-full h-1 bg-emerald-400 rounded-t-2xl"></div>
+                    <div className="absolute -top-4 -left-4 w-12 h-12 bg-emerald-500 text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg border-4 border-white">
+                        2
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 text-center">More Informed Users</h3>
+
+                    <div className="space-y-4 mb-6">
+                        {/* Traditional Search Era */}
+                        <div className="bg-white/60 border border-red-100 rounded-xl p-4 backdrop-blur-sm">
+                            <div className="flex items-center gap-2 mb-2">
+                                <XCircle className="w-4 h-4 text-red-600" />
+                                <span className="text-xs font-bold text-red-900 uppercase">Traditional Search Era</span>
+                            </div>
+                            <div className="bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full inline-block">
+                                30% Informed
+                            </div>
+                        </div>
+
+                        {/* AI Search Era */}
+                        <div className="bg-white/80 border border-emerald-100 rounded-xl p-4 backdrop-blur-sm shadow-sm">
+                            <div className="flex items-center gap-2 mb-2">
+                                <CheckCircle className="w-4 h-4 text-emerald-600" />
+                                <span className="text-xs font-bold text-emerald-900 uppercase">AI Search Era</span>
+                            </div>
+                            <div className="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full inline-block">
+                                85% Informed
+                            </div>
+                        </div>
+                    </div>
+
+                    <p className="text-sm text-gray-600 text-center font-medium">
+                        Users arrive pre-educated about your product
+                    </p>
+                </motion.div>
+
+                {/* Card 3: Conversational Search */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="glass-card rounded-2xl p-8 border-blue-200 bg-blue-50/20 relative"
+                >
+                    <div className="absolute top-0 left-0 w-full h-1 bg-blue-400 rounded-t-2xl"></div>
+                    <div className="absolute -top-4 -left-4 w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg border-4 border-white">
+                        3
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 text-center">Conversational Search</h3>
+
+                    <div className="space-y-3 mb-6">
+                        {/* Keywords */}
+                        <div className="bg-white/80 border border-blue-100 rounded-lg p-3 backdrop-blur-sm">
+                            <div className="flex items-center gap-2 mb-2">
+                                <MessageSquare className="w-4 h-4 text-blue-600" />
+                                <span className="text-xs font-bold text-blue-900 uppercase">Keywords</span>
+                            </div>
+                            <p className="text-xs text-gray-600 italic">
+                                "project management software"
+                            </p>
+                        </div>
+
+                        {/* Conversations */}
+                        <div className="bg-emerald-50 border-l-4 border-emerald-400 rounded-r-lg p-3">
+                            <div className="flex items-center gap-2 mb-1">
+                                <MessageSquare className="w-4 h-4 text-emerald-600" />
+                                <span className="text-xs font-bold text-emerald-900">Conversations</span>
+                            </div>
+                            <p className="text-xs text-gray-600 italic">
+                                "What should I look for in PM tools for remote teams?"
+                            </p>
+                        </div>
+                    </div>
+
+                    <p className="text-sm text-gray-600 text-center">
+                        Natural language replaces keyword thinking
+                    </p>
+                </motion.div>
+            </div>
+
+            {/* Bottom Banner */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="bg-gradient-to-r from-emerald-50 via-white to-red-50 rounded-2xl p-6 border border-gray-200 shadow-md"
+            >
+                <div className="flex items-center justify-center gap-3">
+                    <Zap className="w-6 h-6 text-indigo-600" />
+                    <p className="text-lg font-bold text-gray-900">
+                        The Future: AI Will Dominate More of the User Journey
+                    </p>
+                </div>
+            </motion.div>
+        </div>
+    );
+};
+
+// --- Buyer Journey Flow ---
+
+export const BuyerJourneyFlow: React.FC = () => {
+    return (
+        <div className="w-full space-y-8">
+            {/* Three Search Types */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* Informational Searches */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
+                    className="bg-white rounded-2xl p-5 border-t-4 border-red-400 shadow-md"
+                >
+                    <div className="flex items-center gap-2 mb-3">
+                        <Search className="w-5 h-5 text-red-500" />
+                        <h4 className="font-bold text-gray-900">Informational Searches</h4>
+                    </div>
+                    <div className="bg-red-50 rounded-lg px-3 py-2 border border-red-100">
+                        <div className="flex items-center gap-2">
+                            <Brain className="w-4 h-4 text-red-600" />
+                            <span className="text-sm font-semibold text-red-900">AI Taking Over</span>
+                        </div>
+                    </div>
+                </motion.div>
+
+                {/* Navigational Searches */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="bg-white rounded-2xl p-5 border-t-4 border-gray-400 shadow-md"
+                >
+                    <div className="flex items-center gap-2 mb-3">
+                        <Target className="w-5 h-5 text-gray-600" />
+                        <h4 className="font-bold text-gray-900">Navigational Searches</h4>
+                    </div>
+                    <div className="bg-gray-50 rounded-lg px-3 py-2 border border-gray-200">
+                        <div className="flex items-center gap-2">
+                            <ArrowRight className="w-4 h-4 text-gray-600" />
+                            <span className="text-sm font-semibold text-gray-900">Google → AI Shift</span>
+                        </div>
+                    </div>
+                </motion.div>
+
+                {/* Commercial Searches */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="bg-white rounded-2xl p-5 border-t-4 border-emerald-400 shadow-md"
+                >
+                    <div className="flex items-center gap-2 mb-3">
+                        <ShoppingCart className="w-5 h-5 text-emerald-600" />
+                        <h4 className="font-bold text-gray-900">Commercial Searches</h4>
+                    </div>
+                    <div className="bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-100">
+                        <div className="flex items-center gap-2">
+                            <TrendingUp className="w-4 h-4 text-emerald-600" />
+                            <span className="text-sm font-semibold text-emerald-900">Google Dominant</span>
+                        </div>
+                    </div>
+                </motion.div>
+            </div>
+
+            {/* Example Buyer Journey */}
+            <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border border-gray-200 shadow-lg">
+                <div className="flex items-center gap-2 mb-6">
+                    <BarChart className="w-6 h-6 text-indigo-600" />
+                    <h4 className="font-bold text-gray-900 text-lg">Example Buyer Journey: Project Management Software</h4>
+                </div>
+
+                {/* Journey Steps */}
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    {/* Step 1: Discovery */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.4 }}
+                        className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm"
+                    >
+                        <div className="flex items-center justify-center w-8 h-8 bg-red-500 text-white rounded-full text-sm font-bold mb-3 mx-auto">
+                            1
+                        </div>
+                        <h5 className="font-bold text-gray-900 text-sm mb-2 text-center">Discovery</h5>
+                        <div className="bg-red-500 text-white rounded-lg px-3 py-2 text-xs font-semibold text-center mb-3">
+                            AI Chat
+                        </div>
+                        <p className="text-xs text-gray-500 italic text-center leading-relaxed">
+                            "What should I look for in project management software?"
+                        </p>
+                    </motion.div>
+
+                    {/* Step 2: Research */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.5 }}
+                        className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm"
+                    >
+                        <div className="flex items-center justify-center w-8 h-8 bg-emerald-500 text-white rounded-full text-sm font-bold mb-3 mx-auto">
+                            2
+                        </div>
+                        <h5 className="font-bold text-gray-900 text-sm mb-2 text-center">Research</h5>
+                        <div className="bg-emerald-500 text-white rounded-lg px-3 py-2 text-xs font-semibold text-center mb-3">
+                            Google
+                        </div>
+                        <p className="text-xs text-gray-500 italic text-center leading-relaxed">
+                            "Project management software with time tracking"
+                        </p>
+                    </motion.div>
+
+                    {/* Step 3: Validation */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6 }}
+                        className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm"
+                    >
+                        <div className="flex items-center justify-center w-8 h-8 bg-emerald-500 text-white rounded-full text-sm font-bold mb-3 mx-auto">
+                            3
+                        </div>
+                        <h5 className="font-bold text-gray-900 text-sm mb-2 text-center">Validation</h5>
+                        <div className="bg-emerald-500 text-white rounded-lg px-3 py-2 text-xs font-semibold text-center mb-3">
+                            Google + AI
+                        </div>
+                        <p className="text-xs text-gray-500 italic text-center leading-relaxed">
+                            Sees brand in search results & AI suggestions
+                        </p>
+                    </motion.div>
+
+                    {/* Step 4: Comparison */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.7 }}
+                        className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm"
+                    >
+                        <div className="flex items-center justify-center w-8 h-8 bg-gray-900 text-white rounded-full text-sm font-bold mb-3 mx-auto">
+                            4
+                        </div>
+                        <h5 className="font-bold text-gray-900 text-sm mb-2 text-center">Comparison</h5>
+                        <div className="bg-gray-900 text-white rounded-lg px-3 py-2 text-xs font-semibold text-center mb-3">
+                            Reddit/YouTube
+                        </div>
+                        <p className="text-xs text-gray-500 italic text-center leading-relaxed">
+                            Reviews and comparisons with alternatives
+                        </p>
+                    </motion.div>
+
+                    {/* Step 5: Decision */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.8 }}
+                        className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm"
+                    >
+                        <div className="flex items-center justify-center w-8 h-8 bg-gray-900 text-white rounded-full text-sm font-bold mb-3 mx-auto">
+                            5
+                        </div>
+                        <h5 className="font-bold text-gray-900 text-sm mb-2 text-center">Decision</h5>
+                        <div className="bg-gray-900 text-white rounded-lg px-3 py-2 text-xs font-semibold text-center mb-3">
+                            Direct
+                        </div>
+                        <p className="text-xs text-gray-500 italic text-center leading-relaxed">
+                            Types brand name directly in browser
+                        </p>
+                    </motion.div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+
+// --- Before vs Now Visual ---
+// --- Before vs Now Visual ---
+export const BeforeVsNow: React.FC = () => {
+    return (
+        <div className="flex items-center justify-between gap-6 w-full mt-8 px-4">
+            {/* Before Card */}
+            <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                className="glass-card rounded-2xl p-8 border-red-200 bg-red-50/30 relative flex-1 h-56 flex flex-col items-center justify-center"
+            >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-300 to-red-500"></div>
+                <div className="absolute -top-3 -left-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md uppercase tracking-wide">
+                    Before
+                </div>
+                <h4 className="font-bold text-gray-900 mb-6 text-lg">Single Source</h4>
+                <div className="bg-gray-900 text-white px-6 py-3 rounded-xl font-medium shadow-lg flex items-center gap-3 transform hover:scale-105 transition-transform">
+                    <GoogleLogo className="w-5 h-5 text-white" />
+                    Google Search
+                </div>
+            </motion.div>
+
+            {/* Arrow */}
+            <motion.div
+                initial={{ opacity: 0, scale: 0 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.3, duration: 0.3 }}
+                className="text-gray-400"
+            >
+                <ArrowRight className="w-8 h-8" />
+            </motion.div>
+
+            {/* Now Card */}
+            <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                className="glass-heavy rounded-2xl p-8 border-emerald-400 bg-emerald-50/30 relative flex-[1.5] h-56 flex flex-col items-center justify-center shadow-xl"
+            >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-emerald-600"></div>
+                <div className="absolute -top-3 -left-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md uppercase tracking-wide">
+                    Now
+                </div>
+                <h4 className="font-bold text-gray-900 mb-6 text-center text-lg">Multiple Sources</h4>
+
+                <div className="grid grid-cols-3 gap-3 w-full">
+                    {/* Row 1 */}
+                    <div className="bg-white/80 text-gray-900 border border-red-100 p-2 rounded-lg text-xs font-bold flex items-center justify-center shadow-sm hover:shadow-md transition-all">
+                        ChatGPT
+                    </div>
+                    <div className="bg-white/80 text-gray-900 border border-red-100 p-2 rounded-lg text-xs font-bold flex items-center justify-center shadow-sm hover:shadow-md transition-all">
+                        Perplexity
+                    </div>
+                    <div className="bg-white/80 text-gray-900 border border-red-100 p-2 rounded-lg text-xs font-bold flex items-center justify-center shadow-sm hover:shadow-md transition-all">
+                        Claude
+                    </div>
+
+                    {/* Row 2 */}
+                    <div className="bg-emerald-100 text-emerald-800 border border-emerald-200 p-2 rounded-lg text-xs font-bold flex items-center justify-center shadow-sm hover:shadow-md transition-all">
+                        Google AI
+                    </div>
+                    <div className="bg-emerald-100 text-emerald-800 border border-emerald-200 p-2 rounded-lg text-xs font-bold flex items-center justify-center shadow-sm hover:shadow-md transition-all">
+                        Google Search
+                    </div>
+                    <div className="bg-gray-900 text-white p-2 rounded-lg text-xs font-bold flex items-center justify-center shadow-sm hover:shadow-md transition-all">
+                        Social/Forums
+                    </div>
+                </div>
+            </motion.div>
+        </div>
+    );
+};
