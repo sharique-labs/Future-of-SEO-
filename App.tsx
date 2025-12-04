@@ -67,7 +67,7 @@ const slides = [
                             "The user journey is <span className="italic text-indigo-600">fragmenting</span>."
                         </p>
                         <p className="text-gray-600 text-lg border-l-4 border-indigo-200 pl-6 leading-relaxed">
-                            Search behavior is no longer linear. It's a web of AI answers, zero-click results, and scattered platforms—each capturing a piece of buyer attention before you ever see them.
+                            Search behavior is no longer linear. It's a web of AI answers, zero-click results, and scattered platforms each capturing a piece of buyer attention before you ever see them.
                         </p>
                     </div>
                     <div className="glass-card p-6 rounded-xl border border-white/60 text-sm text-gray-700 shadow-lg">
@@ -245,7 +245,7 @@ const slides = [
                         <div className="flex items-start gap-3">
                             <span className="text-2xl">💡</span>
                             <div>
-                                <div className="text-gray-700">Ahrefs found that AI search visitors—just <span className="font-bold text-indigo-600">0.5% of traffic</span>—drove <span className="font-bold text-indigo-600">12.1% of signups</span>.</div>
+                                <div className="text-gray-700">Ahrefs found that AI search visitors just <span className="font-bold text-indigo-600">0.5% of traffic</span> drove <span className="font-bold text-indigo-600">12.1% of signups</span>.</div>
                             </div>
                         </div>
                     </div>
